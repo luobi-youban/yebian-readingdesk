@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>页边 · 英语阅读练习</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icons/48.png" alt="" width="34" height="34"><strong>页边</strong></div>
+    <nav aria-label="主导航"><button id="navRead" class="nav chosen" aria-pressed="true">阅读桌</button><button id="navReview" class="nav" aria-pressed="false">复习本</button></nav>
+    <div class="head-actions"><button id="settingsBtn" class="quiet">设置</button><button id="importBtn" class="primary"><span aria-hidden="true">＋</span> 导入试卷</button></div>
+  </header>
+  <main id="desk">
+    <section class="desk-head" aria-label="切换试卷和篇目">
+      <div class="head-copy"><div class="eyebrow">READING DESK</div><h1>英语阅读练习</h1></div>
+      <div class="paper-controls"><label>当前试卷<select id="paperSelect"></select></label><label>篇目<select id="sectionSelect"></select></label></div>
+    </section>
+    <div class="split">
+      <article class="paper">
+        <div class="paper-top">
+          <span id="paperSource"></span><span id="paperStats"></span>
+          <button id="resetAnswers" class="quiet" aria-haspopup="dialog" aria-controls="resetDialog">清空选项</button>
+        </div>
+        <div class="paper-body">
+          <div class="passage-kicker" id="passageLabel"></div>
+          <h2 id="passageTitle" class="passage-title source-text" lang="en"></h2>
+          <div id="passage" class="passage" lang="en"></div>
+          <section id="questions" class="questions" aria-label="阅读理解题">
+            <div class="section-title"><h3>阅读理解</h3><span id="progressText"></span></div>
+            <div id="questionList"></div>
+          </section>
+          <div class="paper-footer"><button id="prevSection" class="quiet">← 上一篇</button><button id="nextSection" class="quiet">下一篇 →</button></div>
+        </div>
+      </article>
+      <aside class="side" aria-label="学习区">
+        <div class="side-tabs"><button id="tabTrans" class="side-tab active" aria-pressed="true">划词翻译</button><button id="tabTutor" class="side-tab" aria-pressed="false">题目讲解</button></div>
+        <div class="excerpt-tools">
+          <button id="pickExcerpts" class="quiet" title="勾选整段、整题，或管理已划选的文字">选段 / 选题<span id="excerptCount" class="count" aria-live="polite">0</span></button>
+          <button id="chatExcerpts" class="soft" disabled title="打开本机 ChatGPT（Codex），把摘录填入当前对话">复制到 ChatGPT 桌面端 ↗</button>
+        </div>
+        <p id="chatStatus" class="subtle handoff-status" role="status" hidden></p>
+        <section id="transPanel" class="side-content">
+          <div class="section-title"><span class="eyebrow">TRANSLATION</span><span class="chip" id="engineMode">本地优先</span></div>
+          <div id="selectionArea"><div class="label" id="selectionLabel">当前选区</div><blockquote id="selection" lang="en">在左侧选中单词或句子</blockquote></div>
+          <div class="answer-area" aria-live="polite"><div class="label">中文释义</div><p id="phonetic" class="phonetic" hidden></p><p id="meaning">松开鼠标后，这里会显示译文。</p><span class="source" id="translationSource"></span></div>
+          <div class="button-row"><button id="saveWord" class="soft" disabled>＋ 收藏词句</button><button id="speak" class="quiet" disabled>朗读原文</button><button id="translationHelp" class="quiet" hidden>翻译设置</button></div>
+          <div id="contextBlock" class="context" hidden><div class="label">所在原句</div><p id="context" lang="en"></p></div>
+        </section>
+        <section id="tutorPanel" class="side-content" hidden>
+          <div class="eyebrow">READING TUTOR</div>
+          <div class="tutor-fields"><label>讲解范围<select id="scope"><option value="question">本题及对应文章</option><option value="section">本篇所有题目</option><option value="paper">整套试卷</option></select></label>
+          <label id="questionPickLabel">题号<select id="questionPick"></select></label></div>
+          <div class="segmented" aria-label="讲解方式"><button id="hintMode" aria-pressed="true" class="selected">先给提示</button><button id="explainMode" aria-pressed="false">完整解析</button></div>
+          <div id="localTutor" class="tutor-result" hidden></div>
+          <p id="tutorIntro" class="subtle"></p>
+          <details id="promptDetails"><summary>查看讲解范围内的提问</summary><textarea id="promptPreview" readonly aria-label="讲解范围内的提问内容"></textarea></details>
+          <div class="button-row"><button id="copyPrompt" class="soft">复制到 ChatGPT 桌面端 ↗</button><button id="sendPrompt" class="primary">配置 AI 讲解</button><button id="stopTutor" class="quiet" hidden>停止等待</button></div>
+          <div id="aiResult" class="tutor-result" aria-live="polite" hidden></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <main id="review" hidden>
+    <section class="desk-head"><div class="head-copy"><div class="eyebrow">REVIEW</div><h1>我的复习本</h1></div><button id="backRead" class="quiet">返回阅读桌 →</button></section>
+    <section class="review-sheet"><div class="review-head"><div class="segmented" role="group" aria-label="复习内容"><button id="cardTab" class="selected" aria-pressed="true">生词与好句</button><button id="wordTab" aria-pressed="false">生词练习</button><button id="mistakeTab" aria-pressed="false">做错的题</button><button id="redoTab" aria-pressed="false">定向二刷</button></div><button id="hideMeanings" class="quiet">遮住释义</button></div><div id="reviewList"></div></section>
+  </main>
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-head"><h2 id="resetTitle">清空选项</h2><button class="close" data-close="resetDialog" aria-label="关闭">×</button></div>
+    <fieldset class="reset-scopes"><legend>选择重做范围</legend>
+      <label><input id="resetScopeSection" type="radio" name="resetScope" checked><span><strong>当前篇目</strong><small id="resetSectionSummary"></small></span></label>
+      <label><input id="resetScopePaper" type="radio" name="resetScope"><span><strong>整套试卷</strong><small id="resetPaperSummary"></small></span></label>
+    </fieldset>
+    <p class="subtle">清空所选范围的选择题作答、判分和选项划线。主观题文字、错题本、没把握标记和二刷记录都会保留。</p>
+    <p id="resetError" class="note" role="status"></p>
+    <div class="dialog-foot"><button class="quiet" data-close="resetDialog">取消</button><button id="confirmReset" class="primary">确认清空</button></div>
+  </dialog>
+  <dialog id="excerptDialog" aria-labelledby="excerptTitle">
+    <div class="dialog-head"><h2 id="excerptTitle">选择提问材料</h2><button class="close" data-close="excerptDialog" aria-label="关闭">×</button></div>
+    <p class="subtle">勾选整段或整题。只需要半句时，回到原文拖选即可。</p>
+    <div id="excerptChoices"></div>
+    <details id="excerptDetails"><summary id="excerptSummary">已选摘录</summary><div id="excerptItems"></div></details>
+    <div class="dialog-foot"><button id="clearExcerpts" class="quiet">清空摘录</button><button data-close="excerptDialog" class="primary">完成</button></div>
+  </dialog>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <div class="dialog-head"><h2 id="importTitle">导入整套试卷</h2><button class="close" data-close="importDialog" aria-label="关闭">×</button></div>
+    <p class="subtle">文件在本机读取。核对文章、题号和选项后，即可开始练习。</p>
+    <label>扫描页识别语言<select id="ocrLang"><option value="eng">英文试卷</option><option value="chi_sim">简体中文及英文</option></select></label>
+    <label class="file-label">选择 PDF、Word、TXT 或试卷照片（可多选）<input id="file" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp" multiple></label>
+    <div id="importMessage" class="note" role="status"></div>
+    <label>试卷名称<input id="importName" type="text" maxlength="140" placeholder="例如：六月阅读练习"></label>
+    <label>试卷原文<textarea id="importText" class="paper-input" maxlength="500000" placeholder="粘贴整卷或在这里校对。多篇之间可用 Passage A、Passage B 分隔；题号写作 1.，选项写作 A.、B.。"></textarea></label>
+    <label>参考答案（可选）<input id="importKeys" type="text" placeholder="例如：21 B  22 C  23 A"></label>
+    <p class="subtle compact" id="parseInfo" aria-live="polite"></p>
+    <div class="dialog-foot"><button class="quiet" data-close="importDialog">取消</button><button id="commitImport" class="primary">开始练习</button></div>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><h2 id="settingsTitle">学习设置</h2><button class="close" data-close="settings" aria-label="关闭">×</button></div>
+    <h3>划词翻译</h3><p class="subtle">常见词和词形可直接离线查询。系统组件支持英中语言包时，整句也可以在本机翻译。</p>
+    <div class="button-row"><button id="enableLocal" class="quiet">启用本机语言包</button><span id="localState" class="source" role="status"></span></div>
+    <label class="checkbox"><input type="checkbox" id="allowOnline"> 允许 MyMemory 在线补译</label><p class="subtle compact">本地无法翻译时，所选文字会发送到 api.mymemory.translated.net。</p>
+    <h3>AI 讲题</h3><label>服务<select id="provider"><option value="">复制提问到自己的对话</option><option value="openai">OpenAI API</option><option value="deepseek">DeepSeek API</option></select></label>
+    <div id="keyFields" hidden><label>模型<input id="model" type="text" maxlength="100" spellcheck="false"></label><div class="button-row"><button id="vaultSave" class="quiet">加密保存或更换密钥</button><button id="vaultSession" class="quiet">仅本次使用</button><button id="vaultForget" class="quiet">移除密钥</button></div><span id="vaultState" class="source" role="status"></span><p class="subtle compact" id="providerInfo"></p></div>
+    <div id="settingsStatus" class="note" role="status"></div>
+    <div class="dialog-foot"><button class="quiet" data-close="settings">取消</button><button id="saveSettings" class="primary">保存设置</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body></html>

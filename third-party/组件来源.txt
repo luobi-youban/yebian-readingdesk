@@ -1,0 +1,21 @@
+Vibe Reading，MIT，作者 aaaddress1
+https://github.com/aaaddress1/vibe-reading/tree/8c49e231e216c5e295a0cb978dbf8eb131cd896a
+vendor/vibe-layout.mjs 取自 viewer.js 的行分组、双栏识别与阅读次序函数。vendor/vibe-translate.mjs 取自 translate-core.js 的句子切分、合并及翻译重试函数，加入请求取消支持。保留 MIT 原件。
+
+ECDICT，MIT，作者 Linwei
+https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a
+data/lexicon.json 由 ecdict.csv 的考试标记、常用词频、音标、中文释义和词形生成。词频筛选阈值 30000。
+
+Mozilla PDF.js 6.5.438，Apache-2.0，字符映射文件另附许可
+https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz
+仅取浏览器模块、解析 worker 和字符映射。兼容模块由本插件另行加载，所分发的 Mozilla 文件保持官方包字节。
+
+tesseract-wasm 0.11.0，BSD-2-Clause，Robert Knight and contributors
+https://github.com/robertknight/tesseract-wasm/tree/9aab28490d27a424019187e8169a62a64a50a028
+https://registry.npmjs.org/tesseract-wasm/-/tesseract-wasm-0.11.0.tgz
+原包中的浏览器库、worker 和两个 WebAssembly 版本。引擎包含 Tesseract 和 Leptonica，浏览器与 worker 通过 Comlink 通信。
+
+Tesseract 英文及简体中文识别模型，Apache-2.0
+https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd
+eng.traineddata 与 chi_sim.traineddata 从固定提交取得。

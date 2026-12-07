@@ -1,0 +1,80 @@
+{
+  "id": "readingdesk-demo-v1",
+  "title": "日常生活中的小实验",
+  "source": "原创示例卷",
+  "sections": [
+    {
+      "title": "The Library of Things",
+      "paragraphs": [
+        "When the East Street library ran out of shelf space, its director, Lena, asked a different question. What else did people need only once in a while? Within a month, a shelf near the entrance held a drill, a tent and two cake tins.",
+        "At first, Lena measured success by counting loans. Then a woman returned the drill and mentioned that a neighbor had shown her how to put up a shelf. Other borrowers began leaving short notes with the tools. The notes often told the next person whom to ask for help.",
+        "By the end of the summer, the drill had gone out only six times. Yet those six loans had introduced people who had lived on the same street for years. Lena kept counting the loans, but she also began collecting the stories behind them."
+      ],
+      "questions": [
+        {"number":"1","stem":"Why did Lena start collecting borrowers’ stories?","options":[{"key":"A","text":"To decide which tools needed repairs."},{"key":"B","text":"To understand a benefit the loan numbers missed."},{"key":"C","text":"To encourage people to borrow more books."},{"key":"D","text":"To replace the library’s loan records."}],"answer":"B","hint":"看第三段的 Yet，再看最后一句的 also。两个词分别在补充哪一层意思？","evidence":{"p":2,"quote":"Yet those six loans had introduced people who had lived on the same street for years."},"explanation":"选 B。六次借用让原本互不相识的邻居有了来往。借用次数衡量使用频率，借用者的故事才记录了这些联系。A 没有修理工具的依据；C 把工具换成了书；D 与 kept counting 和 also 相冲突。"},
+        {"number":"2","stem":"What can we infer about the notes left with the tools?","options":[{"key":"A","text":"They recorded the price of each item."},{"key":"B","text":"They were required by the director."},{"key":"C","text":"They helped borrowers find people with useful experience."},{"key":"D","text":"They gave every borrower the same instructions."}],"answer":"C","hint":"注意 whom to ask for help。纸条留下的是一个人的线索，还是一份使用说明？","evidence":{"p":1,"quote":"The notes often told the next person whom to ask for help."},"explanation":"选 C。下一位借用者可以循着纸条找到懂得使用工具的人。A 提到的价格、B 提到的强制要求在文中都没有依据。D 把指向不同帮手的纸条误读成了统一说明书。"}
+      ]
+    },
+    {
+      "title": "A Map Made by Walkers",
+      "paragraphs": [
+        "A town planner drew a map of the quickest routes to the station. She expected walkers to choose the shortest line. Instead, almost everyone took a longer route past a small bakery.",
+        "The planner first thought the smell of bread explained the choice. On a Monday when the bakery was closed, she counted just as many walkers. She then walked both routes with an empty suitcase. On the shorter one, she had to carry it up a flight of steps.",
+        "The new map marked steps and steep hills as well as distances. For someone pulling a suitcase, a longer route could be the easier walk."
+      ],
+      "questions": [
+        {"number":"3","stem":"Which observation challenged the planner’s first explanation?","options":[{"key":"A","text":"People still took the longer route when the bakery was closed."},{"key":"B","text":"She drew a map of the shortest routes."},{"key":"C","text":"The station was near the bakery."},{"key":"D","text":"She often walked with a suitcase."}],"answer":"A","hint":"先找她对面包香味的猜想，再找一个去掉这个条件的日子。","evidence":{"p":1,"quote":"On a Monday when the bakery was closed, she counted just as many walkers."},"explanation":"选 A。面包店歇业时，走这条路的人数仍然一样多，这条观察削弱了面包香味的解释。B 是先前的工作，C 没有比较两种情形，D 把一次实验说成了习惯。"},
+        {"number":"4","stem":"Which title best captures the lesson of the planner’s experiment?","options":[{"key":"A","text":"How to Open a Bakery"},{"key":"B","text":"The Fastest Train Home"},{"key":"C","text":"Why Empty Suitcases Are Useful"},{"key":"D","text":"A Good Map Measures More Than Distance"}],"answer":"D","hint":"比较第一段和最后一段。新地图比旧地图多记录了什么？","evidence":{"p":2,"quote":"The new map marked steps and steep hills as well as distances."},"explanation":"选 D。文章从只看路程长度，转向同时考虑台阶、坡度和行人需要。A 和 B 只用了文中出现的地点，C 把实验道具当成了主旨。"}
+      ]
+    }
+  ],
+  "translations": {
+    "When the East Street library ran out of shelf space, its director, Lena, asked a different question.":"东街图书馆的书架放满了，馆长莉娜却提出了另一个问题。",
+    "What else did people need only once in a while?":"还有哪些东西，人们只是偶尔才需要用一次？",
+    "Within a month, a shelf near the entrance held a drill, a tent and two cake tins.":"不到一个月，入口附近的架子上就放上了一把电钻、一顶帐篷和两个蛋糕模具。",
+    "At first, Lena measured success by counting loans.":"起初，莉娜用借出物品的次数来衡量成效。",
+    "Then a woman returned the drill and mentioned that a neighbor had shown her how to put up a shelf.":"后来，一位女士归还电钻时说，一位邻居教她怎么装架子。",
+    "Other borrowers began leaving short notes with the tools.":"其他借用者也开始在工具旁留下便条。",
+    "The notes often told the next person whom to ask for help.":"便条上常常写着下一位使用者可以找谁帮忙。",
+    "By the end of the summer, the drill had gone out only six times.":"到夏末，这把电钻只借出去六次。",
+    "Yet those six loans had introduced people who had lived on the same street for years.":"然而，就是这六次借用，让一些在同一条街上住了多年的人相识了。",
+    "Lena kept counting the loans, but she also began collecting the stories behind them.":"莉娜继续统计借用次数，同时也开始收集这些借用背后的故事。",
+    "A town planner drew a map of the quickest routes to the station.":"一位城镇规划师画了一张标出前往车站最快路线的地图。",
+    "She expected walkers to choose the shortest line.":"她以为行人会选最短的路线。",
+    "Instead, almost everyone took a longer route past a small bakery.":"可是几乎所有人都绕了远路，从一家小面包店门前经过。",
+    "The planner first thought the smell of bread explained the choice.":"规划师最初以为，人们选这条路是因为面包的香味。",
+    "On a Monday when the bakery was closed, she counted just as many walkers.":"一个星期一，面包店歇业，她数了数，走这条路的人还是一样多。",
+    "She then walked both routes with an empty suitcase.":"于是，她拉着一只空行李箱，把两条路各走了一遍。",
+    "On the shorter one, she had to carry it up a flight of steps.":"走较短的那条路时，她得提着箱子上一段台阶。",
+    "The new map marked steps and steep hills as well as distances.":"新地图除了标注距离，还标出了台阶和陡坡。",
+    "For someone pulling a suitcase, a longer route could be the easier walk.":"对拉着行李箱的人来说，路长一些，走起来反而可能更轻松。",
+    "When the East Street library ran out of shelf space":"当东街图书馆的书架放满时",
+    "its director":"该馆的馆长",
+    "Lena":"莉娜",
+    "asked a different question":"提出了另一个问题。",
+    "its director, Lena":"该馆馆长莉娜",
+    "Lena, asked a different question":"莉娜提出了另一个问题。",
+    "its director, Lena, asked a different question":"馆长莉娜却提出了另一个问题。",
+    "When the East Street library ran out of shelf space, its director":"当东街图书馆的书架放满时，该馆的馆长……",
+    "When the East Street library ran out of shelf space, its director, Lena":"当东街图书馆的书架放满时，馆长莉娜……",
+    "Within a month":"不到一个月",
+    "a shelf near the entrance held a drill":"入口附近的架子上放着一把电钻",
+    "a tent and two cake tins":"一顶帐篷和两个蛋糕模具",
+    "Within a month, a shelf near the entrance held a drill":"不到一个月，入口附近的架子上就放上了一把电钻",
+    "a shelf near the entrance held a drill, a tent and two cake tins":"入口附近的架子上放着一把电钻、一顶帐篷和两个蛋糕模具。",
+    "At first":"起初",
+    "Lena measured success by counting loans":"莉娜用借出物品的次数来衡量成效。",
+    "By the end of the summer":"到夏末时",
+    "the drill had gone out only six times":"这把电钻只借出去六次。",
+    "Lena kept counting the loans":"莉娜继续统计物品的借出次数",
+    "but she also began collecting the stories behind them":"但她也开始收集这些借用背后的故事。",
+    "Instead":"可是",
+    "almost everyone took a longer route past a small bakery":"几乎所有人都绕了远路，从一家小面包店门前经过。",
+    "On a Monday when the bakery was closed":"在面包店歇业的一个星期一",
+    "she counted just as many walkers":"她数了数，走这条路的人还是一样多。",
+    "On the shorter one":"走较短的那条路时",
+    "she had to carry it up a flight of steps":"她得提着箱子上一段台阶。",
+    "For someone pulling a suitcase":"对拉着行李箱的人来说",
+    "a longer route could be the easier walk":"路长一些，走起来反而可能更轻松。"
+  }
+}
